@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starlight Embedded Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a small engineering studio's website, confident and precise
+   IDEA   the page is a circuit board: solder-mask green, gold ENIG pads, white silkscreen
+   PICTURE a wide board where gold traces run from one chip out to pads laid like a star map
+   COLOUR solder-mask green ground, white silkscreen ink, ENIG gold accent, darker mask bands
+   TYPE   Saira (silkscreen-like display) + IBM Plex Sans
+   LAYOUT nav; title and actions across the top; board picture full width below; bands stack on phones */
+:root{color-scheme:dark;--bg:#0e3b2c;--deep:#0a2d21;--mask:#145040;--ink:#f3f6f1;--soft:#b9d3c6;--gold:#e2b857;--goldd:#a9832f;--line:#2a6a55}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--gold)}
+h1,h2,h3{font-family:Saira,"IBM Plex Sans",sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,56px);font-weight:700}
+h2{font-size:clamp(30px,3.6vw,42px);font-weight:700}
+h3{font-size:21px;font-weight:700}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.deep{background:var(--deep)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--deep) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:12px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-family:Saira,sans-serif;font-weight:700;font-size:19px;margin-right:auto}
+.logo svg{width:30px;height:30px;flex:none}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0;padding:0}
+nav ul a{color:var(--soft);text-decoration:none;font-weight:500;display:inline-block;padding:8px 0}
+nav ul a:hover,nav ul a:focus-visible{color:var(--ink)}
+.hero{padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.lead{font-size:18px;color:var(--soft);max-width:34em}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:6px;font-weight:600;text-decoration:none;border:1.5px solid var(--gold);color:var(--gold);background:none;font:600 16px "IBM Plex Sans",sans-serif;cursor:pointer}
+.btn.fill{background:var(--gold);color:#1c1606}
+.btn:hover{filter:brightness(1.1)}
+.btn:focus-visible,nav a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.specs div{padding:14px 12px 0 0}
+.specs b{display:block;font-family:Saira,sans-serif;font-size:24px;color:var(--gold);line-height:1.1}
+.specs span{font-size:14px;color:var(--soft)}
+.board{position:relative;height:clamp(260px,32vw,400px);margin-top:clamp(28px,4vw,48px);border-top:1px solid var(--line)}
+.board svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:32px}
+.card{background:var(--mask);border:1px solid var(--line);border-radius:10px;padding:22px}
+.card svg{width:44px;height:44px;margin-bottom:14px}
+.card p{color:var(--soft);margin-top:8px;font-size:15.5px}
+.card ul{margin:12px 0 0;padding-left:18px;color:var(--soft);font-size:15px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end}
+.head p{color:var(--soft)}
+.proj{display:grid;gap:18px;margin-top:32px}
+.pr{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;background:var(--mask);border:1px solid var(--line);border-radius:10px;padding:22px;align-items:start}
+.pr .art{aspect-ratio:4/3;border-radius:8px;background:var(--deep);border:1px solid var(--line)}
+.pr .art svg{width:100%;height:100%;display:block}
+.pr p{color:var(--soft);margin-top:8px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding:0;list-style:none}
+.tags li{font-size:13.5px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--ink);white-space:nowrap}
+.status{display:inline-block;margin-left:8px;font:500 13px "IBM Plex Sans",sans-serif;color:var(--gold);vertical-align:middle;letter-spacing:0}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:32px;border-top:2px solid var(--gold)}
+.steps div{padding:18px 18px 0 0;position:relative}
+.steps div::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px var(--deep)}
+.steps p{color:var(--soft);margin-top:6px;font-size:15.5px}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px;align-items:start}
+.about p+p{margin-top:14px}
+.about p{color:var(--soft)}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tools div{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--mask)}
+.tools b{display:block;font-weight:600}
+.tools span{font-size:14px;color:var(--soft)}
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px 56px;align-items:center}
+.contact p{color:var(--soft);margin-top:12px}
+.mail{background:var(--mask);border:1px solid var(--line);border-radius:10px;padding:24px}
+.mail .addr{font-family:Saira,sans-serif;font-size:clamp(20px,2.4vw,26px);overflow-wrap:anywhere;color:var(--ink)}
+.mail small{display:block;color:var(--soft);font-size:13px;margin-top:14px}
+footer{border-top:1px solid var(--line);background:var(--deep)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:22px max(5vw,16px);color:var(--soft);font-size:14px}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+.glow{animation:tw 3.2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.glow{animation:none;opacity:.7}html{scroll-behavior:auto}}
+@media(max-width:980px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}}
+@media(max-width:760px){.hero .top,.head,.about,.contact{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav ul{gap:2px 16px;font-size:15px}.svc,.steps{grid-template-columns:minmax(0,1fr)}.steps{border-top:0;border-left:2px solid var(--gold);padding-left:18px}.steps div::before{top:22px;left:-26px}.pr{grid-template-columns:minmax(0,1fr)}.pr .art{aspect-ratio:16/7}.tools{grid-template-columns:minmax(0,1fr)}.specs b{font-size:20px}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Starlight Embedded Systems home">
+      <svg viewBox="0 0 30 30" aria-hidden="true"><rect x="5" y="5" width="20" height="20" rx="3" fill="#0a2d21" stroke="#e2b857" stroke-width="1.6"/><path d="M15 9l1.7 4.3L21 15l-4.3 1.7L15 21l-1.7-4.3L9 15l4.3-1.7z" fill="#e2b857"/><path d="M2 10h3M2 15h3M2 20h3M25 10h3M25 15h3M25 20h3" stroke="#e2b857" stroke-width="1.6"/></svg>
+      Starlight Embedded
+    </a>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Electronics, firmware and apps, built as one system</h1>
+        <p class="lead" style="margin-top:16px">Starlight Embedded Systems designs connected devices from the schematic up: PCBs, ESP32 firmware in C++, cloud backends and the iPhone app that ties it together. Based in Oslo, Norway.</p>
+        <div class="acts">
+          <a class="btn fill" href="#contact">Start a project</a>
+          <a class="btn" href="#projects">See the work</a>
+        </div>
+      </div>
+      <div class="specs" aria-label="What we cover">
+        <div><b>PCB</b><span>Schematic to layout</span></div>
+        <div><b>C++</b><span>ESP32 firmware</span></div>
+        <div><b>iOS</b><span>Swift apps</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="board" aria-hidden="true"><svg id="pcb" viewBox="0 0 1400 400" preserveAspectRatio="xMidYMid slice"></svg></div>
+</header>
+
+<section class="band deep" id="services">
+  <div class="wrap">
+    <div class="head">
+      <h2>From idea to working hardware</h2>
+      <p>Hire one part of the chain or all of it. Everything is designed to fit together, so the board, the firmware and the app speak the same language from day one.</p>
+    </div>
+    <div class="svc">
+      <div class="card">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="8" width="36" height="28" rx="3" fill="#145040" stroke="#e2b857" stroke-width="2"/><rect x="17" y="17" width="10" height="10" fill="#e2b857"/><path d="M8 14h6l3 3M8 30h6l3-3M36 14h-6l-3 3M36 30h-6l-3-3" stroke="#e2b857" stroke-width="1.6" fill="none"/></svg>
+        <h3>PCB design</h3>
+        <p>Schematics and layouts in EasyEDA Pro, ready for ordering and assembly.</p>
+        <ul><li>Mixed-signal and sensor boards</li><li>Ground pours, isolation, low-noise analog</li><li>Prototype bring-up and rework</li></ul>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="6" width="36" height="32" rx="4" fill="#145040" stroke="#e2b857" stroke-width="2"/><path d="M12 17l-5 5 5 5M32 17l5 5-5 5M25 13l-6 18" stroke="#e2b857" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+        <h3>Embedded firmware</h3>
+        <p>C++ for ESP32 with PlatformIO, written to run for months without a reset.</p>
+        <ul><li>Sensors, ADCs and I²C drivers</li><li>PID control and timing</li><li>OTA updates and touch displays</li></ul>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M13 31a8 8 0 0 1 0-16 11 11 0 0 1 21 3 6.5 6.5 0 0 1-1 13z" fill="#145040" stroke="#e2b857" stroke-width="2"/><path d="M22 36v-9M18 31l4-4 4 4" stroke="#e2b857" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        <h3>IoT and cloud</h3>
+        <p>Devices that report, alert and take commands, securely.</p>
+        <ul><li>MQTT and AWS IoT Core</li><li>Zigbee and Home Assistant</li><li>Device pairing and user accounts</li></ul>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="12" y="3" width="20" height="38" rx="4" fill="#145040" stroke="#e2b857" stroke-width="2"/><path d="M17 26l4-6 3 4 3-7" stroke="#e2b857" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="22" cy="35" r="1.6" fill="#e2b857"/></svg>
+        <h3>iPhone apps</h3>
+        <p>Native Swift apps to control your device and see its history.</p>
+        <ul><li>Live data and graphs</li><li>Push notifications</li><li>Face ID sign-in</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="projects">
+  <div class="wrap">
+    <div class="head">
+      <h2>Selected projects</h2>
+      <p>Built and tested in our own lab, from breadboard to finished board.</p>
+    </div>
+    <div class="proj" id="projList"></div>
+  </div>
+</section>
+
+<section class="band deep" id="process">
+  <div class="wrap">
+    <h2>How a project runs</h2>
+    <div class="steps">
+      <div><h3>1. Talk</h3><p>We go through what the device must do, where it lives and what it may cost.</p></div>
+      <div><h3>2. Prototype</h3><p>Breadboard and test firmware prove the circuit before any board is ordered.</p></div>
+      <div><h3>3. Board</h3><p>PCB layout, ordering and bring-up, with measurements on the scope.</p></div>
+      <div><h3>4. Ship</h3><p>Firmware, app and documentation handed over, with OTA updates for later fixes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <div>
+      <h2>A small lab that builds the whole stack</h2>
+      <p style="margin-top:18px">Starlight Embedded Systems is a one-person engineering studio near Oslo. The work covers everything a connected device needs: the analog front end, the microcontroller code, the cloud and the app in your pocket.</p>
+      <p>Every design is tested on the bench with real measurements before it leaves the lab.</p>
+    </div>
+    <div class="tools">
+      <div><b>EasyEDA Pro</b><span>Schematic and PCB layout</span></div>
+      <div><b>PlatformIO</b><span>C++ firmware for ESP32</span></div>
+      <div><b>Xcode and Swift</b><span>iOS apps</span></div>
+      <div><b>Fusion 360</b><span>Enclosures and mechanics</span></div>
+      <div><b>AWS IoT</b><span>Cloud, MQTT, data storage</span></div>
+      <div><b>Home Assistant</b><span>Smart home integration</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band deep" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Have a device in mind?</h2>
+      <p>Send a short description of what you want to build. You will get a reply with questions, a rough plan and a price range.</p>
+    </div>
+    <div class="mail">
+      <div class="addr" id="addr">systemsstarlight@gmail.com</div>
+      <div class="acts" style="margin-top:16px">
+        <a class="btn fill" id="mailto" href="mailto:systemsstarlight@gmail.com">Send email</a>
+        <button class="btn" id="copy" type="button">Copy address</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Starlight Embedded Systems · Oslo, Norway</span>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<script>
+{
+  const projects = [
+    {t:"Hydroponics controller", s:"", d:"A complete grow-system controller: ESP32 main board with isolated pH and EC sensing (AD5933 impedance converter), automatic nutrient dosing, a touchscreen display, AWS IoT backend and an iPhone app with live graphs and alerts.", tags:["ESP32","AD5933","LVGL display","AWS IoT","Swift"], kind:"hydro"},
+    {t:"Reflow oven controller", s:"In progress", d:"A toaster oven turned into a reflow soldering oven: thermocouple sensing over I²C, two solid-state relays for top and bottom elements, PID temperature profiles and a 3.5″ touchscreen.", tags:["ESP32-S3","MCP9600","PID","SSR control"], kind:"oven"},
+    {t:"Zigbee smart home sensors", s:"In development", d:"A family of small Zigbee devices for temperature, sensing and relays, built on the CC2652P and made to show up in Home Assistant without extra setup.", tags:["CC2652P","Zigbee","Home Assistant"], kind:"zig"}
+  ];
+  const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const G = "#e2b857", M = "#145040", D = "#0a2d21";
+  const art = {
+    hydro: `<svg viewBox="0 0 220 165"><rect x="20" y="70" width="180" height="70" rx="8" fill="${M}" stroke="${G}" stroke-width="2"/><path d="M30 92h160" stroke="#4fa58a" stroke-width="10" opacity=".5"/>${[50,85,120,155].map((x,i)=>`<path d="M${x} 70c0-18 ${i%2?-14:14}-24 0-40c-${i%2?-14:14} 16 0 22 0 40" fill="#5fbf8f"/><rect x="${x-9}" y="64" width="18" height="10" rx="2" fill="${D}" stroke="${G}"/>`).join("")}<rect x="150" y="104" width="38" height="26" rx="3" fill="${D}" stroke="${G}"/><text x="169" y="122" text-anchor="middle" font-size="12" fill="${G}" font-family="Saira">pH</text></svg>`,
+    oven: `<svg viewBox="0 0 220 165"><rect x="22" y="30" width="176" height="110" rx="10" fill="${M}" stroke="${G}" stroke-width="2"/><rect x="36" y="46" width="112" height="78" rx="6" fill="${D}" stroke="${G}"/><path d="M44 60q8-8 16 0t16 0 16 0 16 0 16 0 16 0" stroke="#ff8a4c" stroke-width="3" fill="none"/><path d="M44 110q8-8 16 0t16 0 16 0 16 0 16 0 16 0" stroke="#ff8a4c" stroke-width="3" fill="none"/><rect x="58" y="82" width="68" height="12" rx="2" fill="#2c7a5e"/><rect x="158" y="48" width="30" height="40" rx="3" fill="${D}" stroke="${G}"/><path d="M162 80l6-10 6 4 8-18" stroke="${G}" stroke-width="2" fill="none"/><circle cx="173" cy="108" r="9" fill="${D}" stroke="${G}" stroke-width="2"/></svg>`,
+    zig: `<svg viewBox="0 0 220 165"><circle cx="110" cy="82" r="22" fill="${M}" stroke="${G}" stroke-width="2"/><text x="110" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="${G}" font-family="Saira">Z</text>${[[40,40],[180,38],[38,128],[182,126],[110,20]].map(([x,y])=>`<path d="M110 82L${x} ${y}" stroke="${G}" stroke-width="1.5" stroke-dasharray="4 5"/><rect x="${x-14}" y="${y-11}" width="28" height="22" rx="5" fill="${D}" stroke="${G}" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="3" fill="${G}"/>`).join("")}</svg>`
+  };
+  document.getElementById("projList").innerHTML = projects.map(p => `
+    <article class="pr">
+      <div class="art" aria-hidden="true">${art[p.kind]}</div>
+      <div>
+        <h3>${esc(p.t)}${p.s ? `<span class="status">${esc(p.s)}</span>` : ""}</h3>
+        <p>${esc(p.d)}</p>
+        <ul class="tags">${p.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+      </div>
+    </article>`).join("");
+
+  // Hero board: gold traces from a central chip out to pads placed like a star map
+  const svg = document.getElementById("pcb");
+  let seed = 42;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const cx = 700, cy = 200, half = 64;
+  const stars = [
+    [300,70],[380,130],[250,250],[420,320],[150,160],[520,60],[540,340],[90,300],
+    [1100,80],[1010,150],[1180,240],[960,320],[1260,140],[870,60],[860,345],[1310,310]
+  ];
+  let traces = "", pads = "", vias = "", links = "";
+  stars.forEach(([x,y], i) => {
+    const dir = x < cx ? -1 : 1;
+    const sy = cy - 44 + (i % 8) * 12.5;
+    const sx = cx + dir * half;
+    const x1 = sx + dir * (18 + (i % 4) * 8);
+    const dy = y - sy;
+    const x2 = x1 + dir * Math.abs(dy);
+    const ex = Math.abs(x2 - cx) < Math.abs(x - cx) ? x : x2;
+    traces += `<path d="M${sx} ${sy}H${x1}L${x1 + dir*Math.abs(dy)} ${y}H${ex}" />`;
+    const big = i % 3 === 0;
+    pads += `<circle cx="${x}" cy="${y}" r="${big?9:6}" fill="${G}"/><circle cx="${x}" cy="${y}" r="${big?3.4:2.4}" fill="${D}"/>`;
+    if (big) pads += `<circle class="glow" style="animation-delay:${(i*0.37).toFixed(2)}s" cx="${x}" cy="${y}" r="16" fill="none" stroke="${G}" stroke-width="1.5"/>`;
+  });
+  [[0,1],[1,5],[0,4],[2,3],[3,6],[2,7],[8,9],[8,12],[10,12],[11,14],[10,15],[9,13]].forEach(([a,b]) => {
+    links += `<line x1="${stars[a][0]}" y1="${stars[a][1]}" x2="${stars[b][0]}" y2="${stars[b][1]}"/>`;
+  });
+  for (let k = 0; k < 140; k++) {
+    const x = rnd() * 1400, y = rnd() * 400;
+    if (Math.abs(x - cx) < 110 && Math.abs(y - cy) < 110) continue;
+    vias += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1 + rnd() * 1.6).toFixed(1)}"/>`;
+  }
+  let pins = "";
+  for (let p = 0; p < 8; p++) {
+    const y = cy - 44 + p * 12.5;
+    pins += `<rect x="${cx-half-8}" y="${y-3}" width="10" height="6" fill="#c9c9c9"/><rect x="${cx+half-2}" y="${y-3}" width="10" height="6" fill="#c9c9c9"/>`;
+  }
+  svg.innerHTML = `
+    <defs>
+      <linearGradient id="mask" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#11463a"/><stop offset="1" stop-color="#0a2d21"/></linearGradient>
+      <linearGradient id="chip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2f2e"/><stop offset="1" stop-color="#121514"/></linearGradient>
+    </defs>
+    <rect width="1400" height="400" fill="url(#mask)"/>
+    <g fill="#2f7a62" opacity=".55">${vias}</g>
+    <g stroke="#7fc4a8" stroke-width="1" stroke-dasharray="2 7" opacity=".55">${links}</g>
+    <g fill="none" stroke="${G}" stroke-width="3.2" stroke-linejoin="round" opacity=".9">${traces}</g>
+    ${pads}
+    <rect x="${cx-half+6}" y="${cy-half+10}" width="${half*2}" height="${half*2}" rx="6" fill="#000" opacity=".35"/>
+    ${pins}
+    <rect x="${cx-half}" y="${cy-half}" width="${half*2}" height="${half*2}" rx="6" fill="url(#chip)" stroke="#3d4442" stroke-width="2"/>
+    <circle cx="${cx-half+14}" cy="${cy-half+14}" r="4" fill="#3a403e"/>
+    <path d="M${cx} ${cy-26}l7 17 17 7-17 7-7 17-7-17-17-7 17-7z" fill="${G}"/>
+    <text x="${cx}" y="${cy+50}" text-anchor="middle" fill="#cfd6d3" font-family="Saira, sans-serif" font-size="12" font-weight="700" letter-spacing="1">STARLIGHT</text>
+    <circle cx="28" cy="28" r="10" fill="none" stroke="${G}" stroke-width="3"/><circle cx="1372" cy="28" r="10" fill="none" stroke="${G}" stroke-width="3"/>
+    <circle cx="28" cy="372" r="10" fill="none" stroke="${G}" stroke-width="3"/><circle cx="1372" cy="372" r="10" fill="none" stroke="${G}" stroke-width="3"/>`;
+
+  const copy = document.getElementById("copy");
+  copy.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(document.getElementById("addr").textContent); copy.textContent = "Copied"; }
+    catch (e) { copy.textContent = "Select and copy above"; }
+    setTimeout(() => { copy.textContent = "Copy address"; }, 2000);
+  });
+}
+</script>
+</body>
+</html>
