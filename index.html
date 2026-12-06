@@ -60,6 +60,10 @@ nav ul a:hover,nav ul a:focus-visible{color:var(--ink)}
 .pr .art{aspect-ratio:4/3;border-radius:8px;background:var(--deep);border:1px solid var(--line)}
 .pr .art svg{width:100%;height:100%;display:block}
 .pr p{color:var(--soft);margin-top:8px}
+.pr.photo{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center}
+.shot{margin:0}
+.shot img{display:block;width:100%;height:auto;border-radius:8px;background:#000;border:1px solid var(--line)}
+.shot figcaption{font-size:13.5px;color:var(--soft);margin-top:8px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding:0;list-style:none}
 .tags li{font-size:13.5px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--ink);white-space:nowrap}
 .status{display:inline-block;margin-left:8px;font:500 13px "IBM Plex Sans",sans-serif;color:var(--gold);vertical-align:middle;letter-spacing:0}
@@ -86,7 +90,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 @media(prefers-reduced-motion:reduce){.glow{animation:none;opacity:.7}html{scroll-behavior:auto}}
 @media(max-width:980px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}}
 @media(max-width:760px){.hero .top,.head,.about,.contact{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){nav ul{gap:2px 16px;font-size:15px}.svc,.steps{grid-template-columns:minmax(0,1fr)}.steps{border-top:0;border-left:2px solid var(--gold);padding-left:18px}.steps div::before{top:22px;left:-26px}.pr{grid-template-columns:minmax(0,1fr)}.pr .art{aspect-ratio:16/7}.tools{grid-template-columns:minmax(0,1fr)}.specs b{font-size:20px}}
+@media(max-width:600px){nav ul{gap:2px 16px;font-size:15px}.svc,.steps{grid-template-columns:minmax(0,1fr)}.steps{border-top:0;border-left:2px solid var(--gold);padding-left:18px}.steps div::before{top:22px;left:-26px}.pr,.pr.photo{grid-template-columns:minmax(0,1fr)}.pr .art{aspect-ratio:16/7}.tools{grid-template-columns:minmax(0,1fr)}.specs b{font-size:20px}}
 </style>
 </head>
 <body>
@@ -228,7 +232,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 <script>
 {
   const projects = [
-    {t:"Hydroponics controller", s:"", d:"A complete grow-system controller: ESP32 main board with isolated pH and EC sensing (AD5933 impedance converter), automatic nutrient dosing, a touchscreen display, AWS IoT backend and an iPhone app with live graphs and alerts.", tags:["ESP32","AD5933","LVGL display","AWS IoT","Swift"], kind:"hydro"},
+    {t:"Hydroponics controller", s:"", d:"A complete grow-system controller: ESP32 main board with isolated pH and EC sensing (AD5933 impedance converter), automatic nutrient dosing, a touchscreen display, AWS IoT backend and an iPhone app with live graphs and alerts.", tags:["ESP32","AD5933","LVGL display","AWS IoT","Swift"], kind:"hydro", img:"images/hydro-controller-pcb.jpg", alt:"3D render of the hydroponics controller PCB with ESP32-WROOM-32D, isolated EC and pH sections, sensor jacks and BNC probe connector", cap:"Main controller board, designed in EasyEDA Pro"},
     {t:"Reflow oven controller", s:"In progress", d:"A toaster oven turned into a reflow soldering oven: thermocouple sensing over I²C, two solid-state relays for top and bottom elements, PID temperature profiles and a 3.5″ touchscreen.", tags:["ESP32-S3","MCP9600","PID","SSR control"], kind:"oven"},
     {t:"Zigbee smart home sensors", s:"In development", d:"A family of small Zigbee devices for temperature, sensing and relays, built on the CC2652P and made to show up in Home Assistant without extra setup.", tags:["CC2652P","Zigbee","Home Assistant"], kind:"zig"}
   ];
@@ -240,8 +244,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     zig: `<svg viewBox="0 0 220 165"><circle cx="110" cy="82" r="22" fill="${M}" stroke="${G}" stroke-width="2"/><text x="110" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="${G}" font-family="Saira">Z</text>${[[40,40],[180,38],[38,128],[182,126],[110,20]].map(([x,y])=>`<path d="M110 82L${x} ${y}" stroke="${G}" stroke-width="1.5" stroke-dasharray="4 5"/><rect x="${x-14}" y="${y-11}" width="28" height="22" rx="5" fill="${D}" stroke="${G}" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="3" fill="${G}"/>`).join("")}</svg>`
   };
   document.getElementById("projList").innerHTML = projects.map(p => `
-    <article class="pr">
-      <div class="art" aria-hidden="true">${art[p.kind]}</div>
+    <article class="pr${p.img ? " photo" : ""}">
+      ${p.img
+        ? `<figure class="shot"><img src="${esc(p.img)}" alt="${esc(p.alt)}" width="1600" height="843" loading="lazy"><figcaption>${esc(p.cap)}</figcaption></figure>`
+        : `<div class="art" aria-hidden="true">${art[p.kind]}</div>`}
       <div>
         <h3>${esc(p.t)}${p.s ? `<span class="status">${esc(p.s)}</span>` : ""}</h3>
         <p>${esc(p.d)}</p>
