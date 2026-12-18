@@ -65,6 +65,7 @@ nav ul a:hover,nav ul a:focus-visible{color:var(--ink)}
 .gal{display:flex;gap:14px;align-items:flex-start}
 .gal figure{margin:0;flex:var(--r) 1 0;min-width:0}
 .gal img{display:block;width:100%;height:auto;border-radius:8px;background:#000;border:1px solid var(--line)}
+.gal img[src$=".webp"]{background:radial-gradient(ellipse at 50% 45%,#2f7a62,var(--deep) 75%);padding:12px}
 .gal figcaption{font-size:13.5px;color:var(--soft);margin-top:8px;line-height:1.4}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding:0;list-style:none}
 .tags li{font-size:13.5px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--ink);white-space:nowrap}
@@ -239,7 +240,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       {src:"images/hydro-app-dashboard.jpg", w:640, h:1186, alt:"iPhone app dashboard showing AWS IoT connection, EC, pH and water temperature, and dosing status", cap:"iPhone app: live readings and dosing status"},
       {src:"images/hydro-app-history.jpg", w:336, h:514, alt:"iPhone app history view with 24-hour graphs of pH and water temperature against their target bands", cap:"History graphs against target ranges"}
     ]},
-    {t:"Reflow oven controller", s:"In progress", d:"A toaster oven turned into a reflow soldering oven: thermocouple sensing over I²C, two solid-state relays for top and bottom elements, PID temperature profiles and a 3.5″ touchscreen.", tags:["ESP32-S3","MCP9600","PID","SSR control"], kind:"oven"},
+    {t:"Reflow oven controller", s:"", d:"A 2000 W toaster oven turned into a reflow soldering oven for PCB assembly. An ESP32-S3 with a 3.5″ touchscreen runs PID-controlled solder profiles, reads a K-type thermocouple through an MCP9600 over I²C and drives two solid-state relays, one per heating element. The screen plots the target profile against the measured temperature live, and the oven can also be followed over Wi-Fi in a browser. A thermal cutoff and a double-pole mains switch act as independent safety stops.", tags:["ESP32-S3","MCP9600","PID","SSR control","Wi-Fi"], kind:"oven", gallery:[
+      {src:"images/reflow-oven-front.webp", w:1200, h:967, alt:"Finished reflow oven with a custom front panel and touchscreen showing a completed Sn42Bi58 solder profile graph", cap:"Finished oven after a Sn42Bi58 low-temperature reflow run"},
+      {src:"images/reflow-oven-inside.webp", w:1200, h:1023, alt:"Reflow oven with the side panel removed, showing two solid-state relays and wiring, while the screen shows the peak stage of a profile", cap:"Control compartment with one solid-state relay per heating element"}
+    ]},
     {t:"Zigbee smart home sensors", s:"In development", d:"A family of small Zigbee devices for temperature, sensing and relays, built on the CC2652P and made to show up in Home Assistant without extra setup.", tags:["CC2652P","Zigbee","Home Assistant"], kind:"zig"}
   ];
   const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
