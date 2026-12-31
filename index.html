@@ -67,6 +67,22 @@ nav ul a:hover,nav ul a:focus-visible{color:var(--ink)}
 .gal img{display:block;width:100%;height:auto;border-radius:8px;background:#000;border:1px solid var(--line)}
 .gal img[src$=".webp"]{background:radial-gradient(ellipse at 50% 45%,#2f7a62,var(--deep) 75%);padding:12px}
 .gal figcaption{font-size:13.5px;color:var(--soft);margin-top:8px;line-height:1.4}
+.gal-h{font:600 17px Saira,"IBM Plex Sans",sans-serif;margin:8px 0 -10px;color:var(--ink)}
+.ai{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 28px;align-items:center;background:linear-gradient(135deg,#1c5d49,#0f3d2e);border:1.5px solid var(--gold);border-radius:12px;padding:clamp(18px,2.4vw,28px)}
+.ai h4{font-family:Saira,"IBM Plex Sans",sans-serif;font-size:clamp(22px,2.4vw,28px);line-height:1.1;letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
+.ai p{color:var(--ink);opacity:.9;margin:0}
+.ai ul{margin:14px 0 0;padding-left:20px;font-size:15.5px;display:grid;gap:4px}
+.ai li::marker{color:var(--gold)}
+.badge{display:inline-block;background:var(--gold);color:#1c1606;font:700 13px "IBM Plex Sans",sans-serif;padding:3px 11px;border-radius:99px;margin-bottom:10px}
+.chat{background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:10px}
+.chat small{color:var(--soft);font-size:13px}
+.msg{padding:10px 14px;border-radius:14px;font-size:15px;line-height:1.45;max-width:92%}
+.msg.you{justify-self:end;background:var(--gold);color:#1c1606;border-bottom-right-radius:4px}
+.msg.bot{justify-self:start;background:var(--mask);border:1px solid var(--line);border-bottom-left-radius:4px}
+.newpill{display:inline-flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-top:18px;padding:9px 16px;border-radius:99px;border:1px solid var(--gold);color:var(--ink);text-decoration:none;font-size:15px;background:color-mix(in srgb,var(--gold) 14%,transparent)}
+.newpill b{color:var(--gold)}
+.newpill:hover{background:color-mix(in srgb,var(--gold) 24%,transparent)}
+.newpill:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding:0;list-style:none}
 .tags li{font-size:13.5px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--ink);white-space:nowrap}
 .status{display:inline-block;margin-left:8px;font:500 13px "IBM Plex Sans",sans-serif;color:var(--gold);vertical-align:middle;letter-spacing:0}
@@ -92,7 +108,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 .glow{animation:tw 3.2s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.glow{animation:none;opacity:.7}html{scroll-behavior:auto}}
 @media(max-width:980px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}}
-@media(max-width:760px){.hero .top,.head,.about,.contact{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.hero .top,.head,.about,.contact,.ai{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){nav ul{gap:2px 16px;font-size:15px}.svc,.steps{grid-template-columns:minmax(0,1fr)}.steps{border-top:0;border-left:2px solid var(--gold);padding-left:18px}.steps div::before{top:22px;left:-26px}.pr{grid-template-columns:minmax(0,1fr)}.gal{flex-wrap:wrap}.gal figure:first-child{flex-basis:100%}.pr .art{aspect-ratio:16/7}.tools{grid-template-columns:minmax(0,1fr)}.specs b{font-size:20px}}
 </style>
 </head>
@@ -123,6 +139,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
           <a class="btn fill" href="#contact">Start a project</a>
           <a class="btn" href="#projects">See the work</a>
         </div>
+        <a class="newpill" href="#hydro"><b>New</b> The hydroponics controller can now be controlled by AI through Home Assistant →</a>
       </div>
       <div class="specs" aria-label="What we cover">
         <div><b>PCB</b><span>Schematic to layout</span></div>
@@ -235,7 +252,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 <script>
 {
   const projects = [
-    {t:"Hydroponics controller", s:"", d:"A complete grow-system controller: ESP32 main board with isolated pH and EC sensing (AD5933 impedance converter), automatic nutrient dosing, a touchscreen display, AWS IoT backend and an iPhone app with live graphs and alerts.", tags:["ESP32","AD5933","LVGL display","AWS IoT","Swift"], kind:"hydro", gallery:[
+    {id:"hydro", t:"Hydroponics controller", s:"Now with Home Assistant and AI control", d:"A complete grow-system controller: ESP32 main board with isolated pH and EC sensing (AD5933 impedance converter), automatic nutrient dosing, a touchscreen display, AWS IoT backend and an iPhone app with live graphs and alerts.", tags:["ESP32","AD5933","LVGL display","AWS IoT","Swift","Home Assistant","MQTT","AI control"], kind:"hydro",
+    ai:{title:"Control it with AI, through Home Assistant",
+      text:"The controller connects to Home Assistant over MQTT, so every sensor, pump and setting appears there as its own entity. That means an AI assistant connected to Home Assistant, such as Claude, can check the water and adjust the system when you simply ask in plain language.",
+      points:["Live EC, pH and water temperature, with history graphs","Target EC and pH, dosing times, intervals and nutrient ratios adjustable","Pumps and automatic control switchable from Home Assistant or by AI","Works alongside the iPhone app and the touchscreen display"],
+      ask:"What's the pH in the tank right now? Set the target to 6.0.",
+      reply:"The pH is 6.24. I've set the target pH to 6.0."},
+    gallery2:{title:"Home Assistant", items:[
+      {src:"images/hydro-ha-dashboard.jpg", w:700, h:1411, alt:"Home Assistant dashboard for the hydro controller with EC, pH and water temperature, nutrient ratios, EC and pH control settings and pump switches", cap:"Full control dashboard: targets, dosing and pumps"},
+      {src:"images/hydro-ha-gauges.jpg", w:700, h:855, alt:"Home Assistant gauges showing EC 1.43, pH 6.24 and water temperature 19.6 °C", cap:"Live gauges for EC, pH and temperature"},
+      {src:"images/hydro-ha-history.jpg", w:1400, h:798, alt:"Home Assistant pH entity with a 24-hour history graph, listed with pH dosing interval, dosing time, pH pump and required pH entities", cap:"Every value is a Home Assistant entity with full history"}
+    ]},
+    gallery:[
       {src:"images/hydro-controller-pcb.jpg", w:1600, h:843, alt:"3D render of the hydroponics controller PCB with ESP32-WROOM-32D, isolated EC and pH sections, sensor jacks and BNC probe connector", cap:"Main controller board, designed in EasyEDA Pro"},
       {src:"images/hydro-app-dashboard.jpg", w:640, h:1186, alt:"iPhone app dashboard showing AWS IoT connection, EC, pH and water temperature, and dosing status", cap:"iPhone app: live readings and dosing status"},
       {src:"images/hydro-app-history.jpg", w:336, h:514, alt:"iPhone app history view with 24-hour graphs of pH and water temperature against their target bands", cap:"History graphs against target ranges"}
@@ -253,15 +281,32 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     oven: `<svg viewBox="0 0 220 165"><rect x="22" y="30" width="176" height="110" rx="10" fill="${M}" stroke="${G}" stroke-width="2"/><rect x="36" y="46" width="112" height="78" rx="6" fill="${D}" stroke="${G}"/><path d="M44 60q8-8 16 0t16 0 16 0 16 0 16 0 16 0" stroke="#ff8a4c" stroke-width="3" fill="none"/><path d="M44 110q8-8 16 0t16 0 16 0 16 0 16 0 16 0" stroke="#ff8a4c" stroke-width="3" fill="none"/><rect x="58" y="82" width="68" height="12" rx="2" fill="#2c7a5e"/><rect x="158" y="48" width="30" height="40" rx="3" fill="${D}" stroke="${G}"/><path d="M162 80l6-10 6 4 8-18" stroke="${G}" stroke-width="2" fill="none"/><circle cx="173" cy="108" r="9" fill="${D}" stroke="${G}" stroke-width="2"/></svg>`,
     zig: `<svg viewBox="0 0 220 165"><circle cx="110" cy="82" r="22" fill="${M}" stroke="${G}" stroke-width="2"/><text x="110" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="${G}" font-family="Saira">Z</text>${[[40,40],[180,38],[38,128],[182,126],[110,20]].map(([x,y])=>`<path d="M110 82L${x} ${y}" stroke="${G}" stroke-width="1.5" stroke-dasharray="4 5"/><rect x="${x-14}" y="${y-11}" width="28" height="22" rx="5" fill="${D}" stroke="${G}" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="3" fill="${G}"/>`).join("")}</svg>`
   };
+  const gal = items => `<div class="gal">${items.map(g => `<figure style="--r:${(g.w / g.h).toFixed(3)}"><img src="${esc(g.src)}" alt="${esc(g.alt)}" width="${g.w}" height="${g.h}" loading="lazy"><figcaption>${esc(g.cap)}</figcaption></figure>`).join("")}</div>`;
+  const aiBox = a => `
+      <div class="ai">
+        <div>
+          <span class="badge">New</span>
+          <h4>${esc(a.title)}</h4>
+          <p>${esc(a.text)}</p>
+          <ul>${a.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+        </div>
+        <div class="chat">
+          <small>Example request</small>
+          <div class="msg you">${esc(a.ask)}</div>
+          <div class="msg bot">${esc(a.reply)}</div>
+        </div>
+      </div>`;
   document.getElementById("projList").innerHTML = projects.map(p => `
-    <article class="pr${p.gallery ? " feat" : ""}">
+    <article class="pr${p.gallery ? " feat" : ""}"${p.id ? ` id="${esc(p.id)}"` : ""}>
       ${p.gallery ? "" : `<div class="art" aria-hidden="true">${art[p.kind]}</div>`}
       <div>
         <h3>${esc(p.t)}${p.s ? `<span class="status">${esc(p.s)}</span>` : ""}</h3>
         <p>${esc(p.d)}</p>
         <ul class="tags">${p.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
       </div>
-      ${p.gallery ? `<div class="gal">${p.gallery.map(g => `<figure style="--r:${(g.w / g.h).toFixed(3)}"><img src="${esc(g.src)}" alt="${esc(g.alt)}" width="${g.w}" height="${g.h}" loading="lazy"><figcaption>${esc(g.cap)}</figcaption></figure>`).join("")}</div>` : ""}
+      ${p.ai ? aiBox(p.ai) : ""}
+      ${p.gallery2 ? `<h4 class="gal-h">${esc(p.gallery2.title)}</h4>${gal(p.gallery2.items)}` : ""}
+      ${p.gallery ? `${p.gallery2 ? `<h4 class="gal-h">Hardware and iPhone app</h4>` : ""}${gal(p.gallery)}` : ""}
     </article>`).join("");
 
   // Hero board: gold traces from a central chip out to pads placed like a star map
