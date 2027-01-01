@@ -85,6 +85,7 @@ nav ul a:hover,nav ul a:focus-visible{color:var(--ink)}
 .lab.done{border-color:var(--gold);color:var(--gold)}
 .cadc.wide{grid-column:1/-1}
 
+.gal figure:only-child{flex:0 1 760px}
 .gal-h{font:600 17px Saira,"IBM Plex Sans",sans-serif;margin:8px 0 -10px;color:var(--ink)}
 .ai{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 28px;align-items:center;background:linear-gradient(135deg,#1c5d49,#0f3d2e);border:1.5px solid var(--gold);border-radius:12px;padding:clamp(18px,2.4vw,28px)}
 .ai h4{font-family:Saira,"IBM Plex Sans",sans-serif;font-size:clamp(22px,2.4vw,28px);line-height:1.1;letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
@@ -346,8 +347,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       {src:"images/hydro-app-history.jpg", w:336, h:514, alt:"iPhone app history view with 24-hour graphs of pH and water temperature against their target bands", cap:"History graphs against target ranges"}
     ]},
     {t:"Reflow oven controller", s:"", d:"A 2000 W toaster oven turned into a reflow soldering oven for PCB assembly. An ESP32-S3 with a 3.5″ touchscreen runs PID-controlled solder profiles, reads a K-type thermocouple through an MCP9600 over I²C and drives two solid-state relays, one per heating element. The screen plots the target profile against the measured temperature live, and the oven can also be followed over Wi-Fi in a browser. A thermal cutoff and a double-pole mains switch act as independent safety stops.", tags:["ESP32-S3","MCP9600","PID","SSR control","Wi-Fi"], kind:"oven", gallery:[
-      {src:"images/reflow-oven-front.jpg", w:1400, h:1060, alt:"Finished reflow oven on a kitchen counter, its touchscreen showing the preheat stage of a SAC305 lead-free profile with the live temperature curve", cap:"Finished oven running a SAC305 lead-free profile"},
-      {src:"images/reflow-oven-screen.jpg", w:900, h:1200, alt:"Close-up of the reflow oven touchscreen in the preheat stage: 102.1 °C measured, 150 °C setpoint, 100% power and the target profile against the measured curve", cap:"Live view: measured temperature against the target profile"}
+      {src:"images/reflow-oven-front.jpg", w:1400, h:1060, alt:"Finished reflow oven on a kitchen counter, its touchscreen showing the preheat stage of a SAC305 lead-free profile with the live temperature curve", cap:"Finished oven running a SAC305 lead-free profile"}
     ]},
     {t:"Zigbee smart home sensors", s:"In development", d:"A family of small Zigbee devices for temperature, sensing and relays, built on the CC2652P and made to show up in Home Assistant without extra setup.", tags:["CC2652P","Zigbee","Home Assistant"], kind:"zig"}
   ];
